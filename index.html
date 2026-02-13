@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مواقيت الصلاة</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+text-align:center;
+padding:20px;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+margin:10px auto;
+padding:15px;
+border-radius:15px;
+width:90%;
+max-width:400px;
+font-size:18px;
+backdrop-filter:blur(10px);
+}
+
+select,button{
+padding:10px;
+border:none;
+border-radius:10px;
+margin:5px;
+font-size:16px;
+}
+
+button{
+background:#00c6ff;
+color:white;
+cursor:pointer;
+}
+
+.footer{
+margin-top:20px;
+font-size:12px;
+opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🕌 مواقيت الصلاة</h1>
+
+<select id="city">
+<option value="Algiers">الجزائر</option>
+<option value="Oran">وهران</option>
+<option value="Constantine">قسنطينة</option>
+</select>
+
+<button onclick="getPrayer()">عرض المواقيت</button>
+
+<div id="result"></div>
+
+<div class="footer">
+تطبيق احترافي مجاني
+</div>
+
+<script>
+function getPrayer(){
+let city=document.getElementById("city").value;
+
+fetch(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Algeria`)
+.then(res=>res.json())
+.then(data=>{
+let t=data.data.timings;
+
+document.getElementById("result").innerHTML=
+`
+<div class="card">الفجر: ${t.Fajr}</div>
+<div class="card">الظهر: ${t.Dhuhr}</div>
+<div class="card">العصر: ${t.Asr}</div>
+<div class="card">المغرب: ${t.Maghrib}</div>
+<div class="card">العشاء: ${t.Isha}</div>
+`;
+});
+}
+</script>
+
+</body>
+</html>
